@@ -323,3 +323,4 @@ p{margin:0 0 1em}
 .book__alt .book__form{flex:1;margin:8px 0 0;display:flex}
 .book__alt .book__form iframe{flex:1}
 @media (max-width:640px){.book__chat .book__actions,.book__chat .book__details{grid-template-columns:1fr}}
+.book__chat .socials{margin-top:auto;padding-top:18px}
