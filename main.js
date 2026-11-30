@@ -1,7 +1,7 @@
 // Primus CRM Labs site behaviour
 (function () {
   // GoHighLevel lead form ID (from Sites > Forms). Leave empty to hide the form.
-  var GHL_FORM_ID = "";
+  var GHL_FORM_ID = "aHrvIsn4Cw2rqWOmDyKt";
 
   // Mobile menu
   var toggle = document.querySelector(".nav__toggle");
@@ -45,7 +45,8 @@
       f.id = "inline-" + GHL_FORM_ID;
       f.setAttribute("data-layout", "{'id':'INLINE'}");
       f.setAttribute("data-form-id", GHL_FORM_ID);
-      f.setAttribute("data-height", "520");
+      f.setAttribute("data-height", "900");
+      f.style.cssText = "width:100%;height:900px;border:none;border-radius:12px";
       holder.appendChild(f);
     } else {
       holder.remove();
