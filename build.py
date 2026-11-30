@@ -533,23 +533,29 @@ pages["contact"] = page("contact",
               "30 minutes. We'll look at how leads reach you today, show you where they're slipping away, and map out the system that fixes it. No pressure, no obligation.")
     + f"""<section class="section section--dark section--tight">
   <div class="wrap book">
-    <div class="book__calendar">
-      <iframe src="https://api.leadconnectorhq.com/widget/booking/{SITE['calendar_id']}" title="Book a free strategy call with Primus CRM Labs" scrolling="no" id="{SITE['calendar_id']}_booking"></iframe>
+    <div class="book__main">
+      <div class="book__calendar">
+        <iframe src="https://api.leadconnectorhq.com/widget/booking/{SITE['calendar_id']}" title="Book a free strategy call with Primus CRM Labs" scrolling="no" id="{SITE['calendar_id']}_booking"></iframe>
+      </div>
+      <div class="book__chat">
+        <h2>Prefer to chat first?</h2>
+        <p>Send a quick message on WhatsApp or by email and Abiola will get back to you.</p>
+        <div class="book__actions">
+          <a class="btn btn--whatsapp" href="{SITE['whatsapp']}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a class="btn btn--ghost-light" href="mailto:{SITE['email']}?subject=Enquiry%20from%20your%20website">Send an email</a>
+        </div>
+        <dl class="book__details">
+          <div><dt>Email</dt><dd><a href="mailto:{SITE['email']}">{SITE['email']}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="{SITE['whatsapp']}" target="_blank" rel="noopener">{SITE['phone_display']}</a></dd></div>
+          <div><dt>Hours</dt><dd>Mon–Fri · 8am–4pm US Eastern</dd></div>
+        </dl>
+        {socials("socials")}
+      </div>
     </div>
     <aside class="book__alt">
       <h2>Not ready to book?</h2>
-      <p>Message us directly. We reply within one business day.</p>
+      <p>Leave your details and we'll reply within one business day.</p>
       <div id="lead-form" class="book__form"></div>
-      <div class="book__actions">
-        <a class="btn btn--whatsapp" href="{SITE['whatsapp']}" target="_blank" rel="noopener">Chat on WhatsApp</a>
-        <a class="btn btn--ghost-light" href="mailto:{SITE['email']}?subject=Enquiry%20from%20your%20website">Send an email</a>
-      </div>
-      <dl class="book__details">
-        <div><dt>Email</dt><dd><a href="mailto:{SITE['email']}">{SITE['email']}</a></dd></div>
-        <div><dt>WhatsApp</dt><dd><a href="{SITE['whatsapp']}" target="_blank" rel="noopener">{SITE['phone_display']}</a></dd></div>
-        <div><dt>Hours</dt><dd>Mon–Fri · 8am–4pm US Eastern</dd></div>
-      </dl>
-      {socials("socials")}
     </aside>
   </div>
 </section>
