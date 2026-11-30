@@ -61,6 +61,18 @@
     });
   });
 
+  // Work page filters
+  var wf = document.querySelectorAll(".wf__btn");
+  wf.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-filter");
+      wf.forEach(function (o) { var on = o === b; o.classList.toggle("is-active", on); o.setAttribute("aria-pressed", on ? "true" : "false"); });
+      document.querySelectorAll("#work-grid .wk").forEach(function (c) {
+        c.hidden = !(f === "all" || c.getAttribute("data-cat") === f);
+      });
+    });
+  });
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();

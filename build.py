@@ -193,26 +193,70 @@ def service_cards(link=True):
     return "\n".join(out)
 
 
+LC = "https://sites.leadconnectorhq.com/preview/"
+
+# (filter key, type tag, name, description, live url, display host, image or None)
 WORK = [
-    ("Credit repair", "Emergency Credit Fix", "GHL lead page, free-trial sign-up, client intake and automated follow-up.", "https://emergencycreditfix.com/emergency-credit-fix-page"),
-    ("Health coaching", "Bloom Into Balance", "Sales page, calendars, intake forms and session-package automations.", "https://sales.bloomintobalancecoaching.com/"),
-    ("Senior living", "EverHeart Senior Living", "GHL website and enquiry system that turns family enquiries into booked tours.", "https://everheartseniorliving.com/home-page"),
-    ("HVAC", "Carter's Air Conditioning", "Service website built to turn local searches into quote requests and calls.", "https://app.gohighlevel.com/v2/preview/nOnRJuaTsviugSL6ORfq?notrack=true"),
-    ("Cleaning", "1 Cleaning Company", "Cleaning company website with a clear path from visit to booking.", "https://1cleaningcompanycom.com/main-page"),
-    ("Training", "Leadership &amp; Sales Training", "Three-page funnel for transforming manager and sales team performance.", "https://app.gohighlevel.com/v2/preview/FyKEylSkQWU8uwIq1O8B?notrack=true"),
-    ("Agency", "Corevo Digital", "Agency website built in GoHighLevel to present services and capture leads.", "https://app.gohighlevel.com/v2/preview/rY9Ne1rFYK6U04m2paai"),
-    ("AI product", "Oculis AI", "Product site for an AI company, built for clarity and sign-ups.", "https://app.gohighlevel.com/v2/preview/MftTwE0OdgRvpvO3CXvr?notrack=true"),
-    ("Real estate", "Valid Homes", "Project site with a numbered raffle and supporter journey for a Catskills retreat.", "https://www.validhomesny.com/"),
+    ("realestate", "Product website", "Oculis AI", "Product site for an AI platform for real estate brokers and landlords, built for clarity and sign-ups.", LC + "MftTwE0OdgRvpvO3CXvr", None),
+    ("agencies", "Agency website", "Corevo Digital", "Full agency website in GoHighLevel that presents services clearly and sends every enquiry into the CRM.", LC + "rY9Ne1rFYK6U04m2paai", None),
+    ("health", "Sales page and booking", "Bloom Into Balance", "Sales page, booking calendars, intake forms and session-package automations for a health coach.", "https://sales.bloomintobalancecoaching.com/", None),
+    ("finance", "Lead page and follow-up", "Emergency Credit Fix", "Lead page with free-trial sign-up, client intake and automated follow-up for a US credit repair company.", "https://emergencycreditfix.com/emergency-credit-fix-page", None),
+    ("health", "Website and enquiries", "EverHeart Senior Living", "Website and enquiry system for a senior living home that turns family enquiries into booked tours.", "https://everheartseniorliving.com/home-page", None),
+    ("realestate", "Project site and checkout", "Valid Homes", "Project site with a numbered raffle, checkout and supporter journey for a Catskills retreat.", "https://www.validhomesny.com/", None),
+    ("home", "Service website", "Carter's Air Conditioning", "HVAC service website built to turn local searches into quote requests and phone calls.", LC + "nOnRJuaTsviugSL6ORfq", None),
+    ("home", "Booking website", "1 Cleaning Company", "Cleaning company website with a clear path from first visit to booked clean.", "https://1cleaningcompanycom.com/main-page", None),
+    ("coaches", "Three-page website", "Coach Leon's High Performance Academy", "Leadership and sales training site with separate pages for CEOs, leadership teams and sales teams.", LC + "FyKEylSkQWU8uwIq1O8B", None),
+    ("creative", "Studio website", "Little Moments by Felicia", "Newborn, family and maternity photography studio site in Gothenburg, built to turn visits into bookings.", LC + "fbPyrXey8D2ikf2ENkre", None),
+    ("health", "Landing page funnel", "Persuasion Experience", "Patient-acquisition funnel for chiropractors with one clear promise and a free-consultation call to action.", LC + "WrXS1oxYggBGsa2zSR50", None),
+    ("coaches", "Coaching website", "Mind Body Wealth", "Coaching program site that explains the offer simply and leads visitors to book a call with the coach.", LC + "lXc0Ffd3I1WfUTi8xgi7", None),
+    ("automations", "Reactivation workflow", "6-month client reactivation", "Seasonal Spring, Summer, Thanksgiving and Christmas branches, each with an email and SMS, to win back former clients.", "/assets/work/reactivation-workflow.png", "/assets/work/reactivation-workflow.png"),
+    ("automations", "Lead magnet workflow", "Checklist follow-up", "Checklist form submitted, download sent by email, then a timed follow-up that moves the lead towards booking.", "/assets/work/checklist-workflow.png", "/assets/work/checklist-workflow.png"),
+]
+
+WORK_FILTERS = [
+    ("all", "All work"), ("home", "Home services"), ("realestate", "Real estate"),
+    ("finance", "Finance"), ("health", "Health and wellness"), ("coaches", "Coaches and training"),
+    ("agencies", "Agencies"), ("creative", "Creative studios"), ("automations", "Automations"),
 ]
 
 
+def _host(url):
+    if url.startswith("/"):
+        return "app.gohighlevel.com  ·  workflow builder"
+    return url.split("//", 1)[1].split("/", 1)[0].replace("www.", "")
+
+
+def _shot(url, img):
+    if img:
+        return img
+    from urllib.parse import quote
+    return "https://s.wordpress.com/mshots/v1/" + quote(url, safe="") + "?w=1200&h=750"
+
+
 def work_cards(items):
-    return "\n".join(f"""<a class="work__card" href="{url}" target="_blank" rel="noopener">
-        <span class="tag">{tag}</span>
+    out = []
+    for key, tag, name, desc, url, img in items:
+        is_flow = url.startswith("/")
+        link = "View workflow" if is_flow else "Live preview"
+        ext = "" if is_flow else ' target="_blank" rel="noopener"'
+        out.append(f"""<article class="wk" data-cat="{key}">
+        <a class="wk__frame" href="{url}"{ext} aria-label="{link}: {name}">
+          <span class="wk__bar"><i></i><i></i><i></i><span class="wk__url">{_host(url)}</span></span>
+          <span class="wk__shot{' wk__shot--flow' if is_flow else ''}"><img src="{_shot(url, img)}" alt="Screenshot of {name}" loading="lazy" width="1200" height="750"></span>
+        </a>
+        <div class="wk__chips"><span class="wk__chip">{tag}</span></div>
         <h3>{name}</h3>
         <p>{desc}</p>
-        <span class="work__link">View live page →</span>
-      </a>""" for tag, name, desc, url in items)
+        <div class="wk__links"><a href="{url}"{ext}>{link}</a>{'' if is_flow else f'<a href="{url}"{ext}>Open site ↗</a>'}</div>
+      </article>""")
+    return "\n".join(out)
+
+
+def work_filters():
+    btns = "".join(
+        f'<button type="button" class="wf__btn{" is-active" if k == "all" else ""}" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{label}</button>'
+        for k, label in WORK_FILTERS)
+    return f'<div class="wf" role="group" aria-label="Filter projects">{btns}</div>'
 
 
 REVIEWS = [
@@ -385,7 +429,7 @@ pages["index"] = page("index",
       <p class="eyebrow">Selected work</p>
       <h2>Systems we've built <em>for real businesses.</em></h2>
     </div>
-    <div class="grid grid--3 work">{work_cards(WORK[:3])}</div>
+    <div class="wk-grid">{work_cards(WORK[:3])}</div>
     <div class="center"><a href="/work" class="btn btn--outline">See all projects</a></div>
   </div>
 </section>
@@ -461,10 +505,10 @@ pages["services"] = page("services",
 
 pages["work"] = page("work",
     "Our Work | Primus CRM Labs",
-    "GoHighLevel websites, funnels and automation systems built for credit repair, coaching, senior living, HVAC, cleaning and more.",
+    "GoHighLevel websites, funnels and automation workflows built for real estate, credit repair, coaching, health, home services, agencies and more.",
     page_hero("Our work", "Systems we've built <em>for real businesses.</em>",
               "Websites, funnels and automations live today. Click any project to see the real page.")
-    + f"""<section class="section"><div class="wrap"><div class="grid grid--3 work">{work_cards(WORK)}</div></div></section>
+    + f"""<section class="section"><div class="wrap">{work_filters()}<div class="wk-grid" id="work-grid">{work_cards(WORK)}</div></div></section>
 {WORKFLOW_DEMO}""")
 
 pages["reviews"] = page("reviews",
