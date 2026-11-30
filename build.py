@@ -1,0 +1,566 @@
+"""Builds the Primus CRM Labs website pages.
+
+Edit the content below, then run:  python3 build.py
+Each page is written to the project root (index.html, services.html, ...).
+"""
+
+SITE = {
+    "email": "Abiolatiamiyu048@gmail.com",
+    "phone_display": "+234 916 566 7281",
+    "whatsapp": "https://wa.me/2349165667281",
+    "calendar_id": "DmfSsKg5K7n6U64zwIs6",
+    # Paste your profile links here. Empty ones are hidden on the site.
+    "social": {
+        "linkedin": "",
+        "instagram": "",
+        "facebook": "",
+    },
+}
+
+NAV = [
+    ("index", "/", "Home"),
+    ("services", "/services", "Services"),
+    ("work", "/work", "Work"),
+    ("reviews", "/reviews", "Reviews"),
+    ("pricing", "/pricing", "Packages"),
+    ("about", "/about", "About"),
+]
+
+ICONS = {
+    "linkedin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-1.75 3.4-1.75 3.6 0 4.25 2.2 4.25 5.1v6.15h-4v-5.45c0-1.3-.02-3-1.85-3-1.85 0-2.13 1.4-2.13 2.9v5.55h-3.52z"/></svg>',
+    "instagram": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.75a3.05 3.05 0 1 1 0-6.1 3.05 3.05 0 0 1 0 6.1zM17 5.85a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7.9c-.06-1.3-.35-2.45-1.3-3.4S18.5 3.26 17.2 3.2C15.86 3.12 8.14 3.12 6.8 3.2 5.5 3.26 4.36 3.55 3.4 4.5S2.16 6.6 2.1 7.9c-.08 1.34-.08 6.86 0 8.2.06 1.3.35 2.45 1.3 3.4s2.1 1.24 3.4 1.3c1.34.08 9.06.08 10.4 0 1.3-.06 2.45-.35 3.4-1.3s1.24-2.1 1.3-3.4c.08-1.34.08-6.86 0-8.2zm-2.2 9.86a2.75 2.75 0 0 1-1.55 1.55c-1.07.43-3.62.33-4.8.33-1.2 0-3.74.1-4.8-.33a2.75 2.75 0 0 1-1.55-1.55c-.43-1.07-.33-3.62-.33-4.8s-.1-3.74.33-4.8A2.75 2.75 0 0 1 7.35 4.6c1.07-.43 3.62-.33 4.8-.33 1.2 0 3.74-.1 4.8.33a2.75 2.75 0 0 1 1.55 1.55c.43 1.07.33 3.62.33 4.8s.1 3.74-.33 4.8z"/></svg>',
+    "facebook": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.45c-.28-.04-1.22-.12-2.32-.12-2.3 0-3.88 1.4-3.88 3.98v2.2H7.8v3h2.6V21z"/></svg>',
+}
+SOCIAL_NAMES = {"linkedin": "LinkedIn", "instagram": "Instagram", "facebook": "Facebook"}
+
+
+def socials(cls="socials"):
+    items = [
+        f'<a href="{url}" target="_blank" rel="noopener" aria-label="Primus CRM Labs on {SOCIAL_NAMES[k]}">{ICONS[k]}</a>'
+        for k, url in SITE["social"].items() if url
+    ]
+    return f'<div class="{cls}">{"".join(items)}</div>' if items else ""
+
+
+def header(active):
+    cur = ' aria-current="page"'
+    links = "".join(
+        f'<a href="{href}"{cur if key == active else ""}>{label}</a>'
+        for key, href, label in NAV if key != "index"
+    )
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="/" class="nav__logo" aria-label="Primus CRM Labs home"><img src="/assets/img/logo-light.png" alt="Primus CRM Labs" width="166" height="52"></a>
+    <nav class="nav__links" aria-label="Main">{links}</nav>
+    <a href="/contact" class="btn btn--primary btn--sm">Book a free call</a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    {"".join(f'<a href="{href}">{label}</a>' for key, href, label in NAV)}
+    <a href="/contact">Contact</a>
+    <a href="/contact" class="btn btn--primary">Book a free call</a>
+  </div>
+</header>"""
+
+
+def footer():
+    return f"""<section class="cta-band">
+  <div class="wrap cta-band__inner">
+    <div>
+      <h2>Ready to stop losing <em>leads?</em></h2>
+      <p>Book a free 30-minute strategy call. You'll leave with a clear plan, whether you work with us or not.</p>
+    </div>
+    <a href="/contact" class="btn btn--primary">Book my free call</a>
+  </div>
+</section>
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/logo-light.png" alt="Primus CRM Labs" width="150" height="47">
+      <p>GoHighLevel CRM &amp; automation systems that turn enquiries into booked clients.</p>
+      {socials("socials socials--footer")}
+    </div>
+    <nav class="footer__col" aria-label="Pages">
+      <h3>Pages</h3>
+      {"".join(f'<a href="{href}">{label}</a>' for key, href, label in NAV)}
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer__col" aria-label="Services">
+      <h3>Services</h3>
+      <a href="/services#crm">CRM &amp; pipelines</a>
+      <a href="/services#funnels">Funnels &amp; landing pages</a>
+      <a href="/services#automation">Workflow automation</a>
+      <a href="/services#ai">AI receptionist &amp; chat</a>
+      <a href="/services#booking">Booking &amp; payments</a>
+      <a href="/services#care">System care</a>
+    </nav>
+    <div class="footer__col">
+      <h3>Get in touch</h3>
+      <a href="mailto:{SITE['email']}">{SITE['email']}</a>
+      <a href="{SITE['whatsapp']}" target="_blank" rel="noopener">WhatsApp · {SITE['phone_display']}</a>
+      <a href="/contact">Book a strategy call</a>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>© <span id="year">2026</span> Primus CRM Labs. All rights reserved.</p>
+    <a href="/privacy">Privacy policy</a>
+  </div>
+</footer>
+<a href="/contact" class="sticky-cta">Book a free call</a>
+<dialog class="lightbox" aria-label="Review full size"><button class="lightbox__close" aria-label="Close">×</button><img src="" alt=""></dialog>"""
+
+
+def page(key, title, desc, body, extra_scripts=""):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://primus-crm-labs.vercel.app/assets/img/og-image.png">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+{header(key)}
+<main id="main">
+{body}
+</main>
+{footer()}
+{extra_scripts}<script src="/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+def page_hero(eyebrow, title, sub):
+    return f"""<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="lead">{sub}</p>
+  </div>
+</section>"""
+
+
+# ---------- Shared content ----------
+
+SERVICES = [
+    ("crm", "CRM &amp; pipelines", '<path d="M4 6h16M4 12h10M4 18h6"/>',
+     "Every lead tracked from first enquiry to paying client, with clear stages and nothing lost.",
+     ["Pipeline stages built around how you sell", "Contact records, tags and custom fields", "Lead source tracking", "Dashboards that show what's working"]),
+    ("funnels", "Funnels &amp; landing pages", '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
+     "Fast, mobile-first pages built to turn visitors into booked calls and sign-ups.",
+     ["Websites, sales pages and lead pages", "Forms and surveys connected to your CRM", "Copy structured to convert", "Mobile-first and fast-loading"]),
+    ("automation", "Workflow automation", '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/>',
+     "Instant replies, missed-call text-back, nurture sequences and reminders that run on their own.",
+     ["Instant SMS and email replies to new leads", "Missed-call text-back", "Nurture and re-engagement sequences", "Internal alerts so you never miss a hot lead"]),
+    ("ai", "AI receptionist &amp; chat", '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/>',
+     "AI that answers questions, qualifies leads and books appointments, day or night.",
+     ["Website chat and conversation AI", "Answers FAQs in your brand voice", "Qualifies leads before they reach you", "Books straight into your calendar"]),
+    ("booking", "Booking &amp; payments", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+     "Calendars, invoices, Stripe and payment links that take bookings and money without the back-and-forth.",
+     ["Booking calendars with confirmations and reminders", "No-show reduction sequences", "Stripe, invoices and payment links", "Packages and session tracking"]),
+    ("care", "System care", '<path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z"/>',
+     "Monthly checks, fixes and improvements, so your system keeps working as you grow.",
+     ["Monthly health checks", "Fixes and updates when things change", "New automations as you grow", "Priority support"]),
+]
+
+
+def service_cards(link=True):
+    out = []
+    for sid, name, icon, desc, _ in SERVICES:
+        href = f' href="/services#{sid}"' if link else ""
+        tag = "a" if link else "article"
+        out.append(f"""<{tag} class="card{' card--link' if link else ''}"{href}>
+        <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">{icon}</svg></div>
+        <h3>{name}</h3>
+        <p>{desc}</p>
+      </{tag}>""")
+    return "\n".join(out)
+
+
+WORK = [
+    ("Credit repair", "Emergency Credit Fix", "GHL lead page, free-trial sign-up, client intake and automated follow-up.", "https://emergencycreditfix.com/emergency-credit-fix-page"),
+    ("Health coaching", "Bloom Into Balance", "Sales page, calendars, intake forms and session-package automations.", "https://sales.bloomintobalancecoaching.com/"),
+    ("Senior living", "EverHeart Senior Living", "GHL website and enquiry system that turns family enquiries into booked tours.", "https://everheartseniorliving.com/home-page"),
+    ("HVAC", "Carter's Air Conditioning", "Service website built to turn local searches into quote requests and calls.", "https://app.gohighlevel.com/v2/preview/nOnRJuaTsviugSL6ORfq?notrack=true"),
+    ("Cleaning", "1 Cleaning Company", "Cleaning company website with a clear path from visit to booking.", "https://1cleaningcompanycom.com/main-page"),
+    ("Training", "Leadership &amp; Sales Training", "Three-page funnel for transforming manager and sales team performance.", "https://app.gohighlevel.com/v2/preview/FyKEylSkQWU8uwIq1O8B?notrack=true"),
+    ("Agency", "Corevo Digital", "Agency website built in GoHighLevel to present services and capture leads.", "https://app.gohighlevel.com/v2/preview/rY9Ne1rFYK6U04m2paai"),
+    ("AI product", "Oculis AI", "Product site for an AI company, built for clarity and sign-ups.", "https://app.gohighlevel.com/v2/preview/MftTwE0OdgRvpvO3CXvr?notrack=true"),
+    ("Real estate", "Valid Homes", "Project site with a numbered raffle and supporter journey for a Catskills retreat.", "https://www.validhomesny.com/"),
+]
+
+
+def work_cards(items):
+    return "\n".join(f"""<a class="work__card" href="{url}" target="_blank" rel="noopener">
+        <span class="tag">{tag}</span>
+        <h3>{name}</h3>
+        <p>{desc}</p>
+        <span class="work__link">View live page →</span>
+      </a>""" for tag, name, desc, url in items)
+
+
+REVIEWS = [
+    ("gholman73", 1052, 719, "Working with this team has been a genuinely great experience from start to finish."),
+    ("wendelswars", 1100, 640, "She went beyond with her work. I'd recommend her for anyone looking to get their website funnel done."),
+    ("oliverpaull", 1091, 729, "Exceptional work and delivered the project on time and better than I expected."),
+    ("littlemomentsby", 1066, 608, "Beyond happy, hired her every week. Quick, helpful and the best I've worked with on Fiverr."),
+    ("bloom0511-1", 1100, 584, "Super attentive and very thorough. Very happy with the work."),
+    ("roelguerra", 1073, 516, "Will continue to work with you. You've been amazing."),
+    ("bloom0511-2", 1068, 607, "Wonderful work. Definitely would hire again."),
+    ("benedictamuzu", 999, 561, "Great work."),
+]
+
+
+def review_shots(items):
+    return "\n".join(
+        f'<button class="review" data-full="/assets/reviews/{k}.webp"><img src="/assets/reviews/{k}.webp" alt="5-star review from {k.split("-")[0]}: {quote}" loading="lazy" width="{w}" height="{h}"></button>'
+        for k, w, h, quote in items)
+
+
+VIDEO_REVIEWS = """<div class="videos">
+      <figure class="video-card">
+        <video controls preload="none" playsinline poster="/assets/video/review-washup.jpg" aria-label="Video review from Wash Up Exterior Care"><source src="/assets/video/review-washup.mp4" type="video/mp4"></video>
+        <figcaption><strong>Video review</strong> · Wash Up Exterior Care</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video controls preload="none" playsinline poster="/assets/video/review-client-1.jpg" aria-label="Video review from a client"><source src="/assets/video/review-client-1.mp4" type="video/mp4"></video>
+        <figcaption><strong>Video review</strong> · Client</figcaption>
+      </figure>
+    </div>"""
+
+WORKFLOW_DEMO = """<section class="section section--tint">
+  <div class="wrap split">
+    <div class="split__media">
+      <video controls preload="none" playsinline poster="/assets/video/workflow-demo.jpg" aria-label="Walkthrough of a client workflow in GoHighLevel"><source src="/assets/video/workflow-demo.mp4" type="video/mp4"></video>
+    </div>
+    <div class="split__copy">
+      <p class="eyebrow">Automation in action</p>
+      <h2>See a real <em>client workflow.</em></h2>
+      <p>A coaching practice needed client records to update on their own as sessions were completed. This workflow tracks every package (3, 4, 10 and 12 sessions) and updates each contact automatically, so nothing slips through and no one has to do it by hand.</p>
+      <a href="/contact" class="btn btn--primary">I want a system like this</a>
+    </div>
+  </div>
+</section>"""
+
+PROCESS = """<ol class="steps">
+      <li><span class="steps__n">1</span><h3>Strategy call</h3><p>We map how leads reach you today, where they drop off and what a good result looks like.</p></li>
+      <li><span class="steps__n">2</span><h3>Clear plan</h3><p>You get a one-page plan with what we'll build, the timeline and milestones. No surprises.</p></li>
+      <li><span class="steps__n">3</span><h3>Build &amp; test</h3><p>We build your CRM, pages and automations, then test every form, booking and message end to end.</p></li>
+      <li><span class="steps__n">4</span><h3>Launch &amp; support</h3><p>We go live, train you and your team, and keep improving the system with you.</p></li>
+    </ol>"""
+
+FAQ = [
+    ("Do I need a GoHighLevel account?", "Yes. We can set one up for you or work inside your existing account. Either way, you own the account and everything we build in it."),
+    ("How long does a build take?", "Most systems take 1 to 3 weeks, depending on scope. You get a clear timeline before we start."),
+    ("How do payments work?", "We work in milestones, so you pay in stages as each part is approved. Most projects start with a deposit."),
+    ("Do you work with clients in my time zone?", "Yes. We work with businesses across the US, UK and Europe and schedule calls at times that suit you. Most updates happen by email or chat, so time differences never slow you down."),
+    ("Can you work with the tools I already use?", "Usually, yes. We connect GoHighLevel with tools like Stripe, Zapier, Make, n8n, Google Calendar and more, so your system fits how you already work."),
+    ("Do you run ads?", "We focus on what happens after someone becomes a lead: the pages, follow-up and booking that turn ad spend into clients. If you need ads, we're happy to work alongside your ads partner."),
+]
+
+
+def faq_block(items):
+    return '<div class="faq">' + "".join(
+        f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
+
+
+PLANS = """<div class="grid grid--3 plans">
+      <article class="plan">
+        <h3>Lead Capture</h3>
+        <p class="plan__for">For businesses losing leads to slow replies.</p>
+        <ul><li>Lead capture pages &amp; forms</li><li>Instant SMS &amp; email replies</li><li>Missed-call text-back</li><li>CRM pipeline setup</li></ul>
+        <a href="/contact" class="btn btn--ghost-light">Get my quote</a>
+      </article>
+      <article class="plan plan--featured">
+        <span class="plan__badge">Most popular</span>
+        <h3>Full Client System</h3>
+        <p class="plan__for">For businesses ready to automate from lead to paying client.</p>
+        <ul><li>Everything in Lead Capture</li><li>Booking calendars &amp; reminders</li><li>Follow-up &amp; nurture automations</li><li>Payments, invoices &amp; AI receptionist</li></ul>
+        <a href="/contact" class="btn btn--primary">Get my quote</a>
+      </article>
+      <article class="plan">
+        <h3>System Care</h3>
+        <p class="plan__for">For businesses that want their system looked after.</p>
+        <ul><li>Updates &amp; fixes every month</li><li>Speed &amp; workflow checks</li><li>New automations as you grow</li><li>Priority support</li></ul>
+        <a href="/contact" class="btn btn--ghost-light">Get my quote</a>
+      </article>
+    </div>"""
+
+# ---------- Pages ----------
+
+pages = {}
+
+pages["index"] = page("index",
+    "Primus CRM Labs | GoHighLevel CRM &amp; Automation for Service Businesses",
+    "Primus CRM Labs builds GoHighLevel systems that capture every enquiry, follow up in seconds and fill your calendar. Book a free strategy call.",
+    f"""<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">GoHighLevel CRM &amp; Automation Systems</p>
+      <h1>Stop losing leads you <em>already paid for.</em></h1>
+      <p class="lead">We build GoHighLevel systems that capture every enquiry, reply in seconds and fill your calendar, so you can focus on serving clients, not chasing them.</p>
+      <div class="hero__ctas">
+        <a href="/contact" class="btn btn--primary">Book a free strategy call</a>
+        <a href="/work" class="btn btn--ghost">See our work</a>
+      </div>
+      <ul class="hero__proof">
+        <li><span class="stars" aria-hidden="true">★★★★★</span> 5-star client reviews</li>
+        <li>Clients in the US, UK &amp; Europe</li>
+        <li>You own every account we build</li>
+      </ul>
+    </div>
+    <div class="hero__visual" aria-label="Example of an automated lead flow">
+      <div class="flow">
+        <div class="flow__head"><img src="/assets/img/mark-light.png" alt="" width="22" height="24"><span>Live lead flow</span><span class="flow__dot"></span></div>
+        <ol class="flow__steps">
+          <li class="flow__step"><span class="flow__time">0:00</span><div><strong>New enquiry</strong><small>Website form · Sarah M.</small></div></li>
+          <li class="flow__step"><span class="flow__time">0:04</span><div><strong>Instant text &amp; email sent</strong><small>"Hi Sarah, thanks for reaching out…"</small></div></li>
+          <li class="flow__step"><span class="flow__time">0:05</span><div><strong>Added to pipeline</strong><small>Stage: New lead → Contacted</small></div></li>
+          <li class="flow__step flow__step--win"><span class="flow__time">2:41</span><div><strong>Call booked</strong><small>Thu, 10:30 AM · reminders scheduled</small></div></li>
+        </ol>
+        <p class="flow__note">Example of a system we build. No staff needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="Industries we serve">
+  <div class="wrap">
+    <p class="strip__label">Built for service businesses</p>
+    <ul class="strip__list"><li>Coaches &amp; consultants</li><li>Clinics &amp; med spas</li><li>Credit repair &amp; finance</li><li>HVAC &amp; home services</li><li>Cleaning companies</li><li>Senior living &amp; care</li><li>Real estate</li><li>Photographers</li><li>Agencies</li></ul>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2>Your leads aren't the problem. <em>What happens next is.</em></h2>
+    </div>
+    <div class="grid grid--3">
+      <article class="card card--dark"><span class="card__num">01</span><h3>Slow replies</h3><p>Leads come in, but nobody answers for hours, so they book with whoever replied first.</p></article>
+      <article class="card card--dark"><span class="card__num">02</span><h3>Missed calls</h3><p>Calls go to voicemail while you're working, and straight to your competitor.</p></article>
+      <article class="card card--dark"><span class="card__num">03</span><h3>Follow-up in your head</h3><p>Follow-up lives in a notebook or spreadsheet, so warm leads quietly go cold.</p></article>
+      <article class="card card--dark"><span class="card__num">04</span><h3>No-shows</h3><p>People book, then forget. Every empty slot is revenue you can't get back.</p></article>
+      <article class="card card--dark"><span class="card__num">05</span><h3>Too many tools</h3><p>Forms, calendars, email and payments that don't talk to each other.</p></article>
+      <article class="card card--dark"><span class="card__num">06</span><h3>No clear picture</h3><p>You can't see where clients come from, or where they drop off.</p></article>
+    </div>
+    <p class="section__kicker">Every one of these has a fix. We build it for you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">What we build</p>
+      <h2>One system, from first click <em>to paying client.</em></h2>
+    </div>
+    <div class="grid grid--3">{service_cards()}</div>
+    <div class="center"><a href="/services" class="btn btn--outline">Explore all services</a></div>
+  </div>
+</section>
+
+{WORKFLOW_DEMO}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Selected work</p>
+      <h2>Systems we've built <em>for real businesses.</em></h2>
+    </div>
+    <div class="grid grid--3 work">{work_cards(WORK[:3])}</div>
+    <div class="center"><a href="/work" class="btn btn--outline">See all projects</a></div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">How it works</p>
+      <h2>Clear steps. <em>No guesswork.</em></h2>
+    </div>
+    {PROCESS}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Reviews</p>
+      <h2>Don't take our word for it. <em>Take theirs.</em></h2>
+    </div>
+    {VIDEO_REVIEWS}
+    <div class="reviews">{review_shots(REVIEWS[:4])}</div>
+    <div class="center"><a href="/reviews" class="btn btn--outline">Read all reviews</a></div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap split split--founder">
+    <img class="founder__photo" src="/assets/img/abiola.webp" alt="Abiola Tiamiyu, founder of Primus CRM Labs" width="880" height="1100" loading="lazy">
+    <div class="split__copy">
+      <p class="eyebrow">Meet the founder</p>
+      <h2>Hi, I'm <em>Abiola.</em></h2>
+      <p>I'm a GoHighLevel specialist and automation expert. I've built CRM systems, funnels and automations for coaches, clinics, credit repair firms and home service businesses across the US, UK and Europe.</p>
+      <p>I started Primus CRM Labs to give service businesses a system that works as hard as they do.</p>
+      <a href="/about" class="btn btn--primary">More about me</a>
+    </div>
+  </div>
+</section>""")
+
+pages["services"] = page("services",
+    "Services | Primus CRM Labs",
+    "GoHighLevel CRM setup, funnels, workflow automation, AI receptionist, booking and payments, and ongoing system care for service businesses.",
+    page_hero("Services", "Everything your leads need, <em>in one system.</em>",
+              "We design, build and look after GoHighLevel systems for service businesses. Pick one piece or let us build the whole thing.")
+    + '<section class="section"><div class="wrap service-list">'
+    + "".join(f"""<article class="service" id="{sid}">
+        <div class="service__head">
+          <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">{icon}</svg></div>
+          <h2>{name}</h2>
+        </div>
+        <p class="service__desc">{desc}</p>
+        <ul class="checks">{''.join(f'<li>{b}</li>' for b in bullets)}</ul>
+      </article>""" for sid, name, icon, desc, bullets in SERVICES)
+    + """</div></section>
+<section class="section section--dark">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Works with your tools</p>
+      <h2>Connected to the apps <em>you already use.</em></h2>
+    </div>
+    <ul class="logos"><li>GoHighLevel</li><li>Stripe</li><li>Zapier</li><li>Make</li><li>n8n</li><li>OpenAI</li><li>Google Calendar</li><li>Gmail &amp; Outlook</li><li>Klarna</li><li>RingCentral</li><li>Webflow</li><li>WordPress</li></ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">How it works</p>
+      <h2>Clear steps. <em>No guesswork.</em></h2>
+    </div>
+    """ + PROCESS.replace("steps", "steps steps--light", 1) + """
+  </div>
+</section>""")
+
+pages["work"] = page("work",
+    "Our Work | Primus CRM Labs",
+    "GoHighLevel websites, funnels and automation systems built for credit repair, coaching, senior living, HVAC, cleaning and more.",
+    page_hero("Our work", "Systems we've built <em>for real businesses.</em>",
+              "Websites, funnels and automations live today. Click any project to see the real page.")
+    + f"""<section class="section"><div class="wrap"><div class="grid grid--3 work">{work_cards(WORK)}</div></div></section>
+{WORKFLOW_DEMO}""")
+
+pages["reviews"] = page("reviews",
+    "Client Reviews | Primus CRM Labs",
+    "Real, unedited 5-star reviews and video testimonials from Primus CRM Labs clients.",
+    page_hero("Reviews", "Don't take our word for it. <em>Take theirs.</em>",
+              "Real, unedited reviews from clients. Click any review to view it full size.")
+    + f"""<section class="section"><div class="wrap">
+    {VIDEO_REVIEWS}
+    <div class="reviews">{review_shots(REVIEWS)}</div>
+  </div></section>""")
+
+pages["pricing"] = page("pricing",
+    "Packages | Primus CRM Labs",
+    "GoHighLevel packages for service businesses: Lead Capture, Full Client System and monthly System Care. Get a custom quote.",
+    page_hero("Packages", "Choose your <em>system.</em>",
+              "Every business is different, so every quote is too. Book a call and you'll get a clear plan and price within 24 hours.")
+    + f"""<section class="section section--dark"><div class="wrap">{PLANS}</div></section>
+<section class="section section--tint">
+  <div class="wrap wrap--narrow">
+    <div class="section__head">
+      <p class="eyebrow">Questions</p>
+      <h2>Straight answers <em>before you book.</em></h2>
+    </div>
+    {faq_block(FAQ)}
+  </div>
+</section>""")
+
+pages["about"] = page("about",
+    "About Abiola | Primus CRM Labs",
+    "Meet Abiola Tiamiyu, founder of Primus CRM Labs, a GoHighLevel specialist building CRM and automation systems for service businesses.",
+    f"""<section class="section">
+  <div class="wrap split split--founder">
+    <img class="founder__photo" src="/assets/img/abiola.webp" alt="Abiola Tiamiyu, founder of Primus CRM Labs" width="880" height="1100">
+    <div class="split__copy">
+      <p class="eyebrow">About</p>
+      <h1 class="about__title">Hi, I'm <em>Abiola.</em></h1>
+      <p>I'm a GoHighLevel specialist and automation expert, and the founder of Primus CRM Labs. I've built CRM systems, funnels and automations for coaches, clinics, credit repair firms, senior living homes and home service businesses across the US, UK and Europe.</p>
+      <p>Again and again, I saw the same problem: businesses spending good money to get leads, then losing them to slow replies, missed calls and follow-up that never happened. So I started Primus CRM Labs to fix exactly that, with systems that capture every enquiry, reply in seconds and keep the calendar full.</p>
+      <p>"Primus" means "first". That's the goal for every client: be the first to reply, the first to book, and the first choice in your market.</p>
+      {socials("socials socials--dark")}
+    </div>
+  </div>
+</section>
+<section class="section section--dark">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">How I work</p>
+      <h2>What you can <em>count on.</em></h2>
+    </div>
+    <div class="grid grid--3">
+      <article class="card card--dark"><h3>A clear plan up front</h3><p>Before anything is built, you get the scope, timeline and milestones in writing. No surprises.</p></article>
+      <article class="card card--dark"><h3>Everything tested</h3><p>Every form, booking, message and automation is tested end to end before it goes live.</p></article>
+      <article class="card card--dark"><h3>You own it all</h3><p>Your account, your contacts, your system. Everything is built in your GoHighLevel account.</p></article>
+      <article class="card card--dark"><h3>Plain-English updates</h3><p>Regular progress updates without the jargon, and fast replies when you have a question.</p></article>
+      <article class="card card--dark"><h3>Training included</h3><p>You and your team get a walkthrough so you know exactly how your system works.</p></article>
+      <article class="card card--dark"><h3>Support after launch</h3><p>We don't disappear after go-live. Ongoing care keeps your system working as you grow.</p></article>
+    </div>
+  </div>
+</section>""")
+
+pages["contact"] = page("contact",
+    "Book a Free Strategy Call | Primus CRM Labs",
+    "Book a free 30-minute strategy call with Primus CRM Labs, or reach us by email or WhatsApp.",
+    page_hero("Contact", "Book your free <em>strategy call.</em>",
+              "30 minutes. We'll look at how leads reach you today, show you where they're slipping away, and map out the system that fixes it. No pressure, no obligation.")
+    + f"""<section class="section section--dark section--tight">
+  <div class="wrap book">
+    <div class="book__calendar">
+      <iframe src="https://api.leadconnectorhq.com/widget/booking/{SITE['calendar_id']}" title="Book a free strategy call with Primus CRM Labs" scrolling="no" id="{SITE['calendar_id']}_booking"></iframe>
+    </div>
+    <aside class="book__alt">
+      <h2>Not ready to book?</h2>
+      <p>Message us directly. We reply within one business day.</p>
+      <div id="lead-form" class="book__form"></div>
+      <div class="book__actions">
+        <a class="btn btn--whatsapp" href="{SITE['whatsapp']}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn btn--ghost-light" href="mailto:{SITE['email']}?subject=Enquiry%20from%20your%20website">Send an email</a>
+      </div>
+      <dl class="book__details">
+        <div><dt>Email</dt><dd><a href="mailto:{SITE['email']}">{SITE['email']}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{SITE['whatsapp']}" target="_blank" rel="noopener">{SITE['phone_display']}</a></dd></div>
+        <div><dt>Hours</dt><dd>Mon–Fri · 8am–4pm US Eastern</dd></div>
+      </dl>
+      {socials("socials")}
+    </aside>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="wrap wrap--narrow">
+    <div class="section__head">
+      <p class="eyebrow">Questions</p>
+      <h2>Straight answers <em>before you book.</em></h2>
+    </div>
+    {faq_block(FAQ)}
+  </div>
+</section>""",
+    extra_scripts='<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>\n')
+
+if __name__ == "__main__":
+    for name, html in pages.items():
+        with open(f"{name}.html", "w", encoding="utf-8") as f:
+            f.write(html)
+        print("wrote", name + ".html")
