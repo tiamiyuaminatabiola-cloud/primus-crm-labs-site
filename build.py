@@ -11,9 +11,9 @@ SITE = {
     "calendar_id": "DmfSsKg5K7n6U64zwIs6",
     # Paste your profile links here. Empty ones are hidden on the site.
     "social": {
-        "linkedin": "",
-        "instagram": "",
-        "facebook": "",
+        "linkedin": "https://www.linkedin.com/in/abiola-tiamiyu-03955333a/",
+        "instagram": "https://www.instagram.com/beewealth_08/",
+        "facebook": "https://www.facebook.com/profile.php?id=61570107891603",
     },
 }
 
