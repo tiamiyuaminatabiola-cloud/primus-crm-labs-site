@@ -547,7 +547,7 @@ pages["contact"] = page("contact",
         <dl class="book__details">
           <div><dt>Email</dt><dd><a href="mailto:{SITE['email']}">{SITE['email']}</a></dd></div>
           <div><dt>WhatsApp</dt><dd><a href="{SITE['whatsapp']}" target="_blank" rel="noopener">{SITE['phone_display']}</a></dd></div>
-          <div><dt>Hours</dt><dd>Mon–Sun · 8am–10pm Nigeria time (WAT)</dd></div>
+          <div><dt>Hours</dt><dd>Mon–Sun · 8am–10pm West African Time (WAT)</dd></div>
         </dl>
         {socials("socials")}
       </div>
