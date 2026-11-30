@@ -262,7 +262,7 @@ PROCESS = """<ol class="steps">
     </ol>"""
 
 FAQ = [
-    ("Do you only work with GoHighLevel?", "No. GoHighLevel is our specialty, but we also build and fix websites on Wix, WordPress and Webflow, and work with other CRM and booking tools. If your business already runs on another platform, we can improve what you have or connect it to GoHighLevel, whichever serves you best."),
+    ("Do you only work with GoHighLevel?", "No. GoHighLevel is our specialty, but we also build and fix websites on Wix, WordPress, Webflow and Framer, and work with CRMs like HubSpot, Salesforce, Zoho, Keap, Pipedrive, ActiveCampaign, Monday CRM and HoneyBook. If your business already runs on another platform, we can improve what you have, connect it to GoHighLevel or help you migrate, whichever serves you best."),
     ("Do I need a GoHighLevel account?", "Yes. We can set one up for you or work inside your existing account. Either way, you own the account and everything we build in it."),
     ("How long does a build take?", "Most systems take 1 to 3 weeks, depending on scope. You get a clear timeline before we start."),
     ("How do payments work?", "We work in milestones, so you pay in stages as each part is approved. Most projects start with a deposit."),
