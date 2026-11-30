@@ -101,6 +101,10 @@ def footer():
       <a href="{SITE['whatsapp']}" target="_blank" rel="noopener">WhatsApp · {SITE['phone_display']}</a>
       <a href="/contact">Book a strategy call</a>
     </div>
+    <nav class="footer__col footer__follow" aria-label="Social media">
+      <h3>Follow us</h3>
+      {"".join(f'<a href="{url}" target="_blank" rel="noopener">{ICONS[k]}<span>{SOCIAL_NAMES[k]}</span></a>' for k, url in SITE["social"].items() if url)}
+    </nav>
   </div>
   <div class="wrap footer__bottom">
     <p>© <span id="year">2026</span> Primus CRM Labs. All rights reserved.</p>
@@ -559,6 +563,13 @@ pages["contact"] = page("contact",
   </div>
 </section>""",
     extra_scripts='<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>\n')
+
+pages["privacy"] = page("privacy", "Privacy Policy | Primus CRM Labs",
+    "How Primus CRM Labs collects and uses information from this website.",
+    page_hero("Legal", "Privacy <em>policy</em>", "How we handle the details you share with us.")
+    + '\n<section class="section"><div class="wrap wrap--narrow legal">\n'
+    + open("content/privacy.html", encoding="utf-8").read()
+    + '\n</div></section>')
 
 if __name__ == "__main__":
     for name, html in pages.items():
