@@ -215,8 +215,8 @@ WORK = [
 
 WORK_FILTERS = [
     ("all", "All work"), ("home", "Home services"), ("realestate", "Real estate"),
-    ("finance", "Finance"), ("health", "Health and wellness"), ("coaches", "Coaches and training"),
-    ("agencies", "Agencies"), ("creative", "Creative studios"), ("automations", "Automations"),
+    ("finance", "Finance"), ("health", "Health"), ("coaches", "Coaches"),
+    ("agencies", "Agencies"), ("creative", "Creative"), ("automations", "Automations"),
 ]
 
 
