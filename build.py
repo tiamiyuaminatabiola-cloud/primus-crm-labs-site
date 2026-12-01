@@ -115,6 +115,29 @@ def footer():
 <dialog class="lightbox" aria-label="Review full size"><button class="lightbox__close" aria-label="Close">×</button><img src="" alt=""></dialog>"""
 
 
+WA_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 28.8l7.1-1.8c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1-1.6-1.6-3.5-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.6S21.9 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.7-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg>'
+
+
+def wa_widget():
+    msg = "Hi Abiola, I found Primus CRM Labs on your website and I'd like to chat about my CRM and automation."
+    from urllib.parse import quote
+    href = SITE["whatsapp"] + "?text=" + quote(msg)
+    return f"""<div class="wa" id="wa">
+  <div class="wa__card" id="wa-card" role="dialog" aria-label="Chat with Abiola on WhatsApp" hidden>
+    <div class="wa__head">
+      <img src="/assets/img/abiola-square.webp" alt="" width="44" height="44">
+      <div><strong>Abiola · Primus CRM Labs</strong><span>Usually replies within a few hours</span></div>
+      <button type="button" class="wa__close" id="wa-close" aria-label="Close chat">×</button>
+    </div>
+    <div class="wa__body">
+      <p class="wa__bubble">Hi there 👋<br>Have a question about GoHighLevel, funnels or automations? Send me a message and I'll get back to you.</p>
+    </div>
+    <a class="wa__start" href="{href}" target="_blank" rel="noopener">{WA_ICON}Start chat on WhatsApp</a>
+  </div>
+  <button type="button" class="wa__btn" id="wa-btn" aria-expanded="false" aria-controls="wa-card" aria-label="Chat with us on WhatsApp">{WA_ICON}</button>
+</div>"""
+
+
 def page(key, title, desc, body, extra_scripts=""):
     return f"""<!doctype html>
 <html lang="en">
@@ -140,6 +163,7 @@ def page(key, title, desc, body, extra_scripts=""):
 {body}
 </main>
 {footer()}
+{wa_widget()}
 {extra_scripts}<script src="/main.js" defer></script>
 </body>
 </html>

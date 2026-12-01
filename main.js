@@ -73,6 +73,15 @@
     });
   });
 
+  // WhatsApp chat widget
+  var waBtn = document.getElementById("wa-btn"), waCard = document.getElementById("wa-card"), waClose = document.getElementById("wa-close");
+  if (waBtn && waCard) {
+    var setWa = function (open) { waCard.hidden = !open; waBtn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    waBtn.addEventListener("click", function () { setWa(waCard.hidden); });
+    waClose.addEventListener("click", function () { setWa(false); waBtn.focus(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !waCard.hidden) setWa(false); });
+  }
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();
