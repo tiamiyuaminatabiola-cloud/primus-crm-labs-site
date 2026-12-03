@@ -371,3 +371,28 @@ p{margin:0 0 1em}
 .wa__start:hover{background:#20bd5a}
 .wa__start svg{width:20px;height:20px}
 @media (max-width:620px){.wa{right:16px;bottom:16px}.wa__btn{width:54px;height:54px}}
+
+/* Case study */
+.wk__chip--case{color:var(--blue);background:#EAF1FF;border-color:#BFD3FF}
+.cs__wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px;align-items:start}
+.cs__facts{position:sticky;top:100px;background:var(--ice);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.cs__facts dl{margin:0 0 20px;display:grid;gap:16px}
+.cs__facts dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cs__facts dd{margin:4px 0 0;font-weight:500;color:var(--text);font-size:15px}
+.cs__facts dd span{font-weight:400;color:var(--muted);font-size:13.5px}
+.cs__facts .btn{width:100%}
+.cs__story{max-width:760px}
+.cs__story h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:48px 0 14px}
+.cs__story h2:first-child{margin-top:0}
+.cs__story h3{font-size:20px;margin:36px 0 10px}
+.cs__story p,.cs__story li{color:var(--muted);font-size:16.5px}
+.cs__list{padding-left:20px;margin:0 0 8px}
+.cs__list li{margin:6px 0}
+.cs-shot{margin:22px 0 30px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.cs-shot img{display:block;width:100%;height:auto}
+.cs-shot figcaption{font-size:13.5px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:var(--ice)}
+.cs__cta{margin-top:56px;padding:36px;border-radius:var(--radius);background:var(--navy);color:#fff}
+.cs__cta h2{margin-top:0;color:#fff}
+.cs__cta p{color:#C9D5E6}
+.cs__cta .btn{margin:10px 10px 0 0}
+@media (max-width:900px){.cs__wrap{grid-template-columns:1fr;gap:32px}.cs__facts{position:static}}

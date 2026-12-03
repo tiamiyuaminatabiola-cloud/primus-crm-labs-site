@@ -221,6 +221,7 @@ LC = "https://sites.leadconnectorhq.com/preview/"
 
 # (filter key, type tag, name, description, live url, display host, image or None)
 WORK = [
+    ("finance", "Website, forms and automations", "Next Key Mortgage", "Loan pages, a pre-qualification form for every loan program and application workflows that route, chase documents and alert loan officers.", "https://nextkeymortgage.com", "/assets/work/next-key-mortgage/01-website-loan-options.webp", "/work/next-key-mortgage"),
     ("realestate", "Product website", "Oculis AI", "Product site for an AI platform for real estate brokers and landlords, built for clarity and sign-ups.", LC + "MftTwE0OdgRvpvO3CXvr", None),
     ("agencies", "Agency website", "Corevo Digital", "Full agency website in GoHighLevel that presents services clearly and sends every enquiry into the CRM.", LC + "rY9Ne1rFYK6U04m2paai", None),
     ("health", "Sales page and booking", "Bloom Into Balance", "Sales page, booking calendars, intake forms and session-package automations for a health coach.", "https://sales.bloomintobalancecoaching.com/", None),
@@ -259,19 +260,26 @@ def _shot(url, img):
 
 def work_cards(items):
     out = []
-    for key, tag, name, desc, url, img in items:
+    for key, tag, name, desc, url, img, *rest in items:
+        case = rest[0] if rest else None
         is_flow = url.startswith("/")
         link = "View workflow" if is_flow else "Live preview"
         ext = "" if is_flow else ' target="_blank" rel="noopener"'
+        frame_href, frame_ext = (case, "") if case else (url, ext)
+        chips = f'<span class="wk__chip">{tag}</span>' + ('<span class="wk__chip wk__chip--case">Case study</span>' if case else "")
+        if case:
+            links = f'<a href="{case}">Read case study</a><a href="{url}"{ext}>Open site ↗</a>'
+        else:
+            links = f'<a href="{url}"{ext}>{link}</a>' + ('' if is_flow else f'<a href="{url}"{ext}>Open site ↗</a>')
         out.append(f"""<article class="wk" data-cat="{key}">
-        <a class="wk__frame" href="{url}"{ext} aria-label="{link}: {name}">
+        <a class="wk__frame" href="{frame_href}"{frame_ext} aria-label="{'Case study' if case else link}: {name}">
           <span class="wk__bar"><i></i><i></i><i></i><span class="wk__url">{_host(url)}</span></span>
           <span class="wk__shot{' wk__shot--flow' if is_flow else ''}"><img src="{_shot(url, img)}" alt="Screenshot of {name}" loading="lazy" width="1200" height="750"></span>
         </a>
-        <div class="wk__chips"><span class="wk__chip">{tag}</span></div>
+        <div class="wk__chips">{chips}</div>
         <h3>{name}</h3>
         <p>{desc}</p>
-        <div class="wk__links"><a href="{url}"{ext}>{link}</a>{'' if is_flow else f'<a href="{url}"{ext}>Open site ↗</a>'}</div>
+        <div class="wk__links">{links}</div>
       </article>""")
     return "\n".join(out)
 
@@ -645,8 +653,85 @@ pages["privacy"] = page("privacy", "Privacy Policy | Primus CRM Labs",
     + open("content/privacy.html", encoding="utf-8").read()
     + '\n</div></section>')
 
+
+def shot(file, caption, wide=False):
+    return f"""<figure class="cs-shot{' cs-shot--wide' if wide else ''}">
+      <span class="wk__bar"><i></i><i></i><i></i></span>
+      <img src="/assets/work/next-key-mortgage/{file}" alt="{caption}" loading="lazy">
+      <figcaption>{caption}</figcaption>
+    </figure>"""
+
+
+pages["work/next-key-mortgage"] = page("work",
+    "Next Key Mortgage case study | Primus CRM Labs",
+    "How Primus CRM Labs built Next Key Mortgage's loan pages, per-program pre-qualification forms and GoHighLevel application workflows.",
+    page_hero("Case study · Mortgage brokerage",
+              "Next Key Mortgage: <em>from first click to a complete loan file.</em>",
+              "Loan pages, a pre-qualification form for every program and GoHighLevel workflows that route each application, chase missing documents and alert the loan officer.")
+    + f"""<section class="section cs">
+  <div class="wrap cs__wrap">
+    <aside class="cs__facts">
+      <dl>
+        <div><dt>Client</dt><dd>Next Key Mortgage<br><span>powered by Nexa Lending · Ruston, GA</span></dd></div>
+        <div><dt>Industry</dt><dd>Mortgage brokerage</dd></div>
+        <div><dt>Built with</dt><dd>GoHighLevel · WordPress · Make · dedicated email domain</dd></div>
+        <div><dt>Scope</dt><dd>Website loan pages, pre-qualification forms, application workflows, pipeline and email setup</dd></div>
+      </dl>
+      <a class="btn btn--primary" href="https://nextkeymortgage.com" target="_blank" rel="noopener">Visit the live site ↗</a>
+    </aside>
+
+    <div class="cs__story">
+      <h2>The challenge</h2>
+      <p>Next Key Mortgage is a broker, not a bank. They shop more than 250 lenders and offer over a dozen loan programs, from FHA and VA to DSCR, fix-and-flip and new construction. Every program needs different details and different documents.</p>
+      <p>One generic contact form couldn't capture that. Loan officers were getting enquiries with half the information they needed, then spending their time on back-and-forth emails and chasing paperwork instead of closing loans.</p>
+
+      <h2>What I built</h2>
+      <h3>1. Loan pages that lead straight to the right application</h3>
+      <p>On their WordPress site, each loan program got its own card with a clear "Apply This Loan" button. The Apply Now page has a loan selector grouped into <em>buying or refinancing</em> and <em>investment property</em>. Pick a program and the matching form loads right there.</p>
+      {shot("02-website-loan-cards.webp", "Loan program cards, each with its own Apply button", True)}
+      {shot("03-website-apply-selector.webp", "Apply Now: choose a loan program and its form appears", True)}
+
+      <h3>2. A pre-qualification form for every loan program</h3>
+      <p>Each program has its own GoHighLevel form that asks only what that loan needs. They take about two minutes and don't ask for an SSN, so more people finish them. Every answer, including loan type, lands on the contact record in the CRM.</p>
+      {shot("04-prequal-form-va.webp", "VA loan pre-qualification form in GoHighLevel", True)}
+
+      <h3>3. Application workflows that run the follow-up</h3>
+      <p>I built a set of workflows covering the whole application: <strong>Application Started</strong>, <strong>Application Sent follow-up</strong> and <strong>Application Submitted</strong>, plus routing workflows for loans that need special handling, like DSCR and construction.</p>
+      {shot("05-workflows-list.webp", "Application workflows in the Next Key Mortgage sub-account", True)}
+      <p>When an application is submitted, the workflow:</p>
+      <ul class="cs__list">
+        <li>sends the application to Make to build a MISMO file for the loan software</li>
+        <li>tags the contact and sets their application status to Submitted</li>
+        <li>texts and emails the applicant a confirmation, personalised with their name and loan type</li>
+        <li>texts the loan officer so nothing waits in an inbox</li>
+        <li>creates an opportunity in the pipeline</li>
+        <li>checks whether the required documents are in. Complete files are tagged and marked Docs Complete; incomplete ones move to Docs Pending so missing paperwork is followed up automatically</li>
+      </ul>
+      {shot("06-application-submitted-workflow.webp", "Application Submitted: MISMO file, tags, status, SMS and email", True)}
+      {shot("07-docs-branching.webp", "Document check: Docs complete vs Docs missing branches", True)}
+      {shot("08-confirmation-email.webp", "The confirmation email, personalised with name and loan type", True)}
+
+      <h3>4. Emails that land in the inbox</h3>
+      <p>All system emails send from a dedicated domain, mg.nextkeymortgage.com, instead of a shared one. That protects the brand's sender reputation and keeps confirmations and document requests out of spam.</p>
+      {shot("09-dedicated-email-domain.webp", "Dedicated sending domain set up in GoHighLevel email services", True)}
+
+      <h2>The result</h2>
+      <p>Applicants now pick their loan, answer a short form made for it and hear back straight away. Loan officers get an alert and a structured file with the right details, already in the pipeline. Missing documents are flagged and chased by the system, not by hand. The team can see where every application stands at a glance.</p>
+
+      <div class="cs__cta">
+        <h2>Want this for your business?</h2>
+        <p>I build the same kind of system for service businesses: forms that ask the right questions, follow-up that runs itself and a pipeline you can trust.</p>
+        <a class="btn btn--primary" href="/contact">Book a free strategy call</a>
+        <a class="btn btn--outline" href="/work">See more work</a>
+      </div>
+    </div>
+  </div>
+</section>""")
+
 if __name__ == "__main__":
+    import os
     for name, html in pages.items():
+        os.makedirs(os.path.dirname(name) or ".", exist_ok=True)
         with open(f"{name}.html", "w", encoding="utf-8") as f:
             f.write(html)
         print("wrote", name + ".html")
