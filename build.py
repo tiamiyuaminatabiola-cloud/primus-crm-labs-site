@@ -461,7 +461,7 @@ pages["index"] = page("index",
       <p class="eyebrow">Selected work</p>
       <h2>Systems we've built <em>for real businesses.</em></h2>
     </div>
-    <div class="wk-grid">{work_cards(WORK[:3])}</div>
+    <div class="wk-grid">{work_cards(WORK[1:4])}</div>
     <div class="center"><a href="/work" class="btn btn--outline">See all projects</a></div>
   </div>
 </section>
